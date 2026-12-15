@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
@@ -5,7 +7,8 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.preprocessing import LabelEncoder
 import matplotlib.pyplot as plt
 
-df = pd.read_excel("Aden Housing Data.xlsx")
+dataset_path = Path(__file__).resolve().with_name("Aden Housing Data.xlsx")
+df = pd.read_excel(dataset_path)
 
 df = df.dropna()
 
