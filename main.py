@@ -9,13 +9,10 @@ df = pd.read_excel("Aden Housing Data.xlsx")
 
 df = df.dropna()
 
-encoder = LabelEncoder()
+district_encoder = LabelEncoder()
+df["district"] = district_encoder.fit_transform(df["district"])
 
-for column in df.columns:
-    if df[column].dtype == 'object':
-        df[column] = encoder.fit_transform(df[column])
-
-TARGET_COLUMN = "Price"
+TARGET_COLUMN = "price"
 
 X = df.drop(TARGET_COLUMN, axis=1)
 y = df[TARGET_COLUMN]
@@ -56,7 +53,13 @@ plt.title("Actual vs Predicted Prices")
 plt.grid(True)
 plt.show()
 
-new_house = [[120, 3, 2, 1]]
+new_house = pd.DataFrame([{
+    "area": 120,
+    "rooms": 3,
+    "bathrooms": 2,
+    "age": 1,
+    "district": district_encoder.transform(["Crater"])[0],
+}], columns=X.columns)
 
 predicted_price = model.predict(new_house)
 
