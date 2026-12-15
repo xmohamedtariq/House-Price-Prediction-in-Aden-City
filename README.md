@@ -276,7 +276,7 @@ House-Price-Prediction-in-Aden-City/
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/xmohamedtariq/House-Price-Prediction-in-Aden-City.git
 cd House-Price-Prediction-in-Aden-City
 ```
 
@@ -328,14 +328,9 @@ This ensures that the same 96 training samples and 24 testing samples are select
 
 ---
 
-## ⚠️ Current Implementation Notes
+## Example Prediction
 
-The current repository contains two small code-level issues that should be corrected before treating the repository as fully runnable end to end:
-
-1. The dataset target column is named `price`, while `main.py` currently references `Price`.
-2. The trained model uses five features, while the current `new_house` prediction example provides only four values.
-
-These are implementation cleanup items rather than modeling issues. The baseline metrics reported in this README were reproduced using the intended pipeline with the correct `price` target column.
+After the evaluation plot closes, the script prints a prediction for an illustrative property in Crater with 120 m² of area, three rooms, two bathrooms, and an age of one year. The fixed evaluation split measures performance on the bundled dataset.
 
 ---
 
@@ -362,8 +357,8 @@ Current limitations include:
 
 ### Phase 1 — Repository Quality
 
-- [ ] Fix target-column naming in `main.py`
-- [ ] Fix the new-property prediction example
+- [x] Fix target-column naming in `main.py`
+- [x] Fix the new-property prediction example
 - [ ] Add `requirements.txt`
 - [ ] Add input validation
 - [ ] Save evaluation figures to an `assets/` directory
